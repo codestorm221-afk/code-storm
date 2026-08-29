@@ -1,0 +1,3400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Storm | حلول رقمية</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma,Arial,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#020e1d;
+    color:#ffffff;
+}
+
+/* =====================================================
+   GLOBAL BACKGROUND
+===================================================== */
+
+.page,
+.home{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(
+        circle at 80% 15%,
+        rgba(21,152,237,.20),
+        transparent 30%
+    ),
+
+    radial-gradient(
+        circle at 15% 80%,
+        rgba(9,100,170,.14),
+        transparent 30%
+    ),
+
+    linear-gradient(
+        135deg,
+        #020e1d 0%,
+        #06233e 55%,
+        #031426 100%
+    );
+
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+header{
+
+    height:75px;
+
+    background:rgba(3,20,38,.94);
+
+    backdrop-filter:blur(12px);
+
+    position:fixed;
+
+    top:0;
+    right:0;
+    left:0;
+
+    z-index:1000;
+
+    border-bottom:1px solid rgba(86,180,240,.15);
+
+    box-shadow:
+    0 5px 25px rgba(0,0,0,.35);
+
+}
+
+.nav{
+
+    width:92%;
+    max-width:1200px;
+
+    height:100%;
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+/* LOGO */
+
+.logo{
+
+    color:#ffffff;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+}
+
+.logo span{
+
+    color:#48baff;
+
+}
+
+.logo small{
+
+    display:block;
+
+    font-size:8px;
+
+    letter-spacing:3px;
+
+    color:#8faabd;
+
+}
+
+/* MENU */
+
+.menu{
+
+    width:48px;
+    height:48px;
+
+    border:1px solid #31506b;
+
+    border-radius:13px;
+
+    background:#09223a;
+
+    color:#ffffff;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.menu:hover{
+
+    background:#168fe8;
+
+    transform:scale(1.05);
+
+}
+
+/* =====================================================
+   SIDE MENU
+===================================================== */
+
+.overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.72);
+
+    z-index:1100;
+
+    display:none;
+
+}
+
+.overlay.active{
+
+    display:block;
+
+}
+
+.side-menu{
+
+    position:fixed;
+
+    top:0;
+
+    right:-330px;
+
+    width:310px;
+
+    height:100vh;
+
+    background:
+
+    linear-gradient(
+        160deg,
+        #061a2e,
+        #031426
+    );
+
+    z-index:1200;
+
+    padding:25px;
+
+    transition:.35s;
+
+    box-shadow:-15px 0 40px rgba(0,0,0,.5);
+
+    overflow-y:auto;
+
+}
+
+.side-menu.active{
+
+    right:0;
+
+}
+
+.side-menu h2{
+
+    color:#ffffff;
+
+    margin-bottom:25px;
+
+    padding-bottom:20px;
+
+    border-bottom:1px solid #28455f;
+
+}
+
+.side-menu button{
+
+    width:100%;
+
+    background:#09243d;
+
+    color:#ffffff;
+
+    border:1px solid #163b58;
+
+    border-radius:11px;
+
+    padding:14px;
+
+    margin:5px 0;
+
+    text-align:right;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.side-menu button:hover{
+
+    background:#168fe8;
+
+    border-color:#168fe8;
+
+    transform:translateX(-4px);
+
+}
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page{
+
+    display:none;
+
+    padding:120px 5% 80px;
+
+}
+
+.page.active{
+
+    display:block;
+
+}
+
+.container{
+
+    max-width:1200px;
+
+    margin:auto;
+
+}
+
+/* =====================================================
+   HOME
+===================================================== */
+
+.home{
+
+    padding-top:150px;
+
+    color:#ffffff;
+
+}
+
+.home-content{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    min-height:75vh;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:55px;
+
+    align-items:center;
+
+}
+
+.home-text h1{
+
+    font-size:75px;
+
+    margin:12px 0;
+
+}
+
+.home-text h1 span{
+
+    color:#48baff;
+
+}
+
+.home-text h2{
+
+    font-size:28px;
+
+    margin:20px 0;
+
+    color:#eaf7ff;
+
+}
+
+.home-text p{
+
+    color:#b9cad8;
+
+    font-size:18px;
+
+    line-height:2;
+
+}
+
+/* WHATSAPP */
+
+.whatsapp-btn{
+
+    display:inline-block;
+
+    margin-top:30px;
+
+    padding:15px 28px;
+
+    background:#20bd65;
+
+    color:#ffffff;
+
+    border:0;
+
+    border-radius:12px;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+    box-shadow:0 8px 25px rgba(32,189,101,.20);
+
+}
+
+.whatsapp-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 12px 30px rgba(32,189,101,.30);
+
+}
+
+/* =====================================================
+   HOME PREVIEW
+===================================================== */
+
+.home-preview{
+
+    height:400px;
+
+    border-radius:30px;
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #0b304e,
+        #031321
+    );
+
+    border:1px solid #28506d;
+
+    padding:35px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    box-shadow:
+
+    0 30px 70px rgba(0,0,0,.45),
+
+    inset 0 0 40px rgba(72,186,255,.05);
+
+}
+
+.preview-screen{
+
+    width:90%;
+    height:75%;
+
+    background:#eaf7ff;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+}
+
+.preview-top{
+
+    height:20px;
+
+    width:50%;
+
+    background:#092744;
+
+    border-radius:5px;
+
+    margin-bottom:25px;
+
+}
+
+.preview-line{
+
+    height:12px;
+
+    background:#cbdce7;
+
+    border-radius:5px;
+
+    margin:15px 0;
+
+}
+
+.preview-line.blue{
+
+    background:#168fe8;
+
+    width:60%;
+
+}
+
+/* =====================================================
+   TITLES
+===================================================== */
+
+.title{
+
+    text-align:center;
+
+    margin-bottom:45px;
+
+}
+
+.title h1{
+
+    font-size:42px;
+
+    margin-bottom:10px;
+
+    color:#ffffff;
+
+}
+
+.title p{
+
+    color:#aebfcd;
+
+}
+
+.line{
+
+    width:65px;
+
+    height:4px;
+
+    background:#48baff;
+
+    border-radius:10px;
+
+    margin:15px auto;
+
+    box-shadow:0 0 15px rgba(72,186,255,.4);
+
+}
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.card{
+
+    background:
+
+    linear-gradient(
+        145deg,
+        rgba(10,43,70,.96),
+        rgba(4,25,43,.96)
+    );
+
+    border:1px solid rgba(74,166,218,.18);
+
+    border-radius:22px;
+
+    padding:35px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.22);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+    border-color:rgba(72,186,255,.4);
+
+}
+
+.icon{
+
+    width:65px;
+    height:65px;
+
+    border-radius:18px;
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #0756a0,
+        #1a9ae9
+    );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#ffffff;
+
+    font-size:30px;
+
+    margin-bottom:20px;
+
+    box-shadow:0 8px 20px rgba(22,143,232,.20);
+
+}
+
+.card h2{
+
+    margin-bottom:15px;
+
+    color:#ffffff;
+
+}
+
+.card p{
+
+    color:#b8c9d6;
+
+    line-height:2;
+
+}
+
+.highlight{
+
+    margin-top:20px;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    background:rgba(22,143,232,.16);
+
+    border-right:4px solid #168fe8;
+
+    color:#dff4ff;
+
+}
+
+/* =====================================================
+   ABOUT
+===================================================== */
+
+.about-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr;
+
+    gap:25px;
+
+}
+
+/* =====================================================
+   SERVICES
+===================================================== */
+
+.services-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+.service{
+
+    background:
+
+    linear-gradient(
+        145deg,
+        rgba(10,43,70,.96),
+        rgba(4,25,43,.96)
+    );
+
+    border:1px solid rgba(74,166,218,.18);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.20);
+
+    transition:.3s;
+
+}
+
+.service:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#168fe8;
+
+}
+
+.service .icon{
+
+    margin:0 auto 15px;
+
+}
+
+.service h2{
+
+    margin-bottom:12px;
+
+}
+
+.service p{
+
+    color:#aebfcd;
+
+    line-height:1.8;
+
+}
+
+/* =====================================================
+   WORKS
+===================================================== */
+
+.works-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:22px;
+
+}
+
+.work{
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #0a2b46,
+        #04192b
+    );
+
+    border:1px solid rgba(74,166,218,.18);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.22);
+
+    transition:.3s;
+
+}
+
+.work:hover{
+
+    transform:translateY(-7px);
+
+    border-color:#168fe8;
+
+}
+
+.work-image{
+
+    height:220px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #08223b,
+        #168fe8
+    );
+
+}
+
+/* WEBSITE */
+
+.website{
+
+    width:82%;
+    height:75%;
+
+    background:#eaf7ff;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+
+}
+
+.web-head{
+
+    height:30px;
+
+    background:#092744;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    padding:0 10px;
+
+}
+
+.dot{
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#57b8ff;
+
+}
+
+.web-content{
+
+    padding:15px;
+
+}
+
+.web-title{
+
+    height:25px;
+
+    width:60%;
+
+    background:#168fe8;
+
+    border-radius:5px;
+
+    margin-bottom:12px;
+
+}
+
+.web-line{
+
+    height:8px;
+
+    background:#c9dbe6;
+
+    border-radius:5px;
+
+    margin:8px 0;
+
+}
+
+.web-boxes{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:6px;
+
+    margin-top:15px;
+
+}
+
+.web-box{
+
+    height:50px;
+
+    background:#dcebf3;
+
+    border-radius:5px;
+
+}
+
+/* BACKGROUNDS */
+
+.dental{
+
+    background:linear-gradient(
+        135deg,
+        #347b9f,
+        #b7eaff
+    );
+
+}
+
+.restaurant{
+
+    background:linear-gradient(
+        135deg,
+        #25170e,
+        #c86d20
+    );
+
+}
+
+.education{
+
+    background:linear-gradient(
+        135deg,
+        #123d66,
+        #6eb4e8
+    );
+
+}
+
+.cards-bg{
+
+    background:linear-gradient(
+        135deg,
+        #08223b,
+        #168fe8
+    );
+
+}
+
+/* BUSINESS CARD */
+
+.business-card{
+
+    width:210px;
+    height:120px;
+
+    padding:20px;
+
+    color:#ffffff;
+
+    border-radius:15px;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #031a32,
+        #1598ed
+    );
+
+    transform:rotate(6deg);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.35);
+
+}
+
+/* WORK BODY */
+
+.work-body{
+
+    padding:22px;
+
+}
+
+.work-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:10px;
+
+}
+
+.small-icon{
+
+    width:45px;
+    height:45px;
+
+    border-radius:50%;
+
+    background:#168fe8;
+
+    color:#ffffff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.work-body p{
+
+    color:#afc0cd;
+
+    line-height:1.8;
+
+    min-height:75px;
+
+}
+
+.price{
+
+    color:#5fd28a;
+
+    font-size:21px;
+
+    font-weight:bold;
+
+    margin:15px 0;
+
+}
+
+.details{
+
+    width:100%;
+
+    padding:13px;
+
+    border:0;
+
+    border-radius:10px;
+
+    background:#168fe8;
+
+    color:#ffffff;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.details:hover{
+
+    background:#48baff;
+
+    color:#031426;
+
+}
+
+/* =====================================================
+   WHY
+===================================================== */
+
+.why-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:15px;
+
+}
+
+.why{
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #09243d,
+        #051b30
+    );
+
+    border:1px solid #244762;
+
+    border-radius:16px;
+
+    padding:30px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.why:hover{
+
+    transform:translateY(-6px);
+
+    border-color:#168fe8;
+
+}
+
+.why-icon{
+
+    font-size:38px;
+
+    margin-bottom:12px;
+
+}
+
+/* =====================================================
+   PROCESS
+===================================================== */
+
+.process{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:20px;
+
+}
+
+.step{
+
+    text-align:center;
+
+}
+
+.step-number{
+
+    width:65px;
+    height:65px;
+
+    margin:auto auto 12px;
+
+    border-radius:50%;
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #168fe8,
+        #48baff
+    );
+
+    color:#ffffff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:25px;
+
+    font-weight:bold;
+
+    box-shadow:0 8px 25px rgba(22,143,232,.25);
+
+}
+
+.step h2{
+
+    margin-bottom:8px;
+
+}
+
+.step small{
+
+    color:#aebdca;
+
+}
+
+/* =====================================================
+   OFFERS
+===================================================== */
+
+.offer-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+.offer{
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #0a2b46,
+        #04192b
+    );
+
+    border:1px solid rgba(74,166,218,.18);
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.22);
+
+}
+
+.offer.featured{
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #062f52,
+        #031426
+    );
+
+    border:1px solid #168fe8;
+
+}
+
+.offer h2{
+
+    margin:10px 0;
+
+}
+
+.discount{
+
+    color:#48baff;
+
+    font-size:38px;
+
+    font-weight:bold;
+
+}
+
+.offer p{
+
+    color:#aebfcd;
+
+    line-height:1.8;
+
+    margin:10px 0 20px;
+
+}
+
+.offer ul{
+
+    list-style:none;
+
+}
+
+.offer li{
+
+    padding:8px 0;
+
+    color:#d4e2eb;
+
+}
+
+.offer li::before{
+
+    content:"✓";
+
+    color:#48baff;
+
+    margin-left:8px;
+
+    font-weight:bold;
+
+}
+
+/* =====================================================
+   CONTACT
+===================================================== */
+
+.contact-box{
+
+    max-width:750px;
+
+    margin:auto;
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #0a2b46,
+        #04192b
+    );
+
+    border:1px solid rgba(74,166,218,.20);
+
+    padding:45px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:0 15px 45px rgba(0,0,0,.25);
+
+}
+
+.contact-box h2{
+
+    font-size:35px;
+
+}
+
+.contact-box p{
+
+    color:#aebfcd;
+
+    margin:15px 0 25px;
+
+}
+
+.contact-whatsapp{
+
+    display:block;
+
+    background:#20bd65;
+
+    color:#ffffff;
+
+    padding:17px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.contact-whatsapp:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.78);
+
+    z-index:3000;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:20px;
+
+}
+
+.modal.active{
+
+    display:flex;
+
+}
+
+.modal-box{
+
+    width:min(550px,100%);
+
+    background:#071f35;
+
+    border:1px solid #244762;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+
+}
+
+.modal-head{
+
+    background:#031a32;
+
+    color:#ffffff;
+
+    padding:20px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.close{
+
+    width:38px;
+    height:38px;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:#173a58;
+
+    color:#ffffff;
+
+    font-size:23px;
+
+    cursor:pointer;
+
+}
+
+.close:hover{
+
+    background:#168fe8;
+
+}
+
+.modal-content{
+
+    padding:25px;
+
+}
+
+.modal-content p{
+
+    color:#b8c9d6;
+
+    line-height:2;
+
+    margin-bottom:15px;
+
+}
+
+.modal-content ul{
+
+    list-style:none;
+
+}
+
+.modal-content li{
+
+    padding:9px 0;
+
+    border-bottom:1px solid #1d3b53;
+
+    color:#d8e6ef;
+
+}
+
+.modal-content li::before{
+
+    content:"✓";
+
+    color:#48baff;
+
+    margin-left:8px;
+
+}
+
+.modal-price{
+
+    color:#5fd28a;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    margin:18px 0;
+
+}
+
+.modal-whatsapp{
+
+    width:100%;
+
+    border:0;
+
+    border-radius:10px;
+
+    padding:14px;
+
+    background:#20bd65;
+
+    color:#ffffff;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+
+    background:#020b17;
+
+    color:#8faabd;
+
+    text-align:center;
+
+    padding:30px;
+
+    border-top:1px solid #17354e;
+
+}
+
+footer strong{
+
+    color:#48baff;
+
+    font-size:23px;
+
+}
+
+/* =====================================================
+   FLOAT WHATSAPP
+===================================================== */
+
+.float-whatsapp{
+
+    position:fixed;
+
+    left:20px;
+    bottom:20px;
+
+    width:60px;
+    height:60px;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:#20bd65;
+
+    color:#ffffff;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+    z-index:900;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.4);
+
+    transition:.3s;
+
+}
+
+.float-whatsapp:hover{
+
+    transform:scale(1.08);
+
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:900px){
+
+    .home-content{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .services-grid,
+    .works-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .why-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .process{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .offer-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .home{
+
+        padding-top:110px;
+
+    }
+
+    .home-text h1{
+
+        font-size:52px;
+
+    }
+
+    .home-text h2{
+
+        font-size:22px;
+
+    }
+
+    .home-preview{
+
+        height:280px;
+
+    }
+
+    .services-grid,
+    .works-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .why-grid{
+
+        grid-template-columns:1fr 1fr;
+
+    }
+
+    .title h1{
+
+        font-size:34px;
+
+    }
+
+    .side-menu{
+
+        width:285px;
+
+    }
+
+}
+
+/* =====================================================
+   EXTRA SMALL
+===================================================== */
+
+@media(max-width:400px){
+
+    .why-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .home-text h1{
+
+        font-size:44px;
+
+    }
+
+}
+
+/* =====================================================
+   END CSS
+===================================================== */
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+<div class="nav">
+
+<div class="logo">
+
+CS<span>⚡</span>
+
+<small>CODE STORM</small>
+
+</div>
+
+
+<button
+class="menu"
+onclick="openMenu()">
+
+☰
+
+</button>
+
+</div>
+
+</header>
+
+
+<!-- =====================================================
+     OVERLAY
+===================================================== -->
+
+<div
+class="overlay"
+id="overlay"
+onclick="closeMenu()">
+</div>
+
+
+<!-- =====================================================
+     SIDE MENU
+===================================================== -->
+
+<div
+class="side-menu"
+id="sideMenu">
+
+<h2>Code Storm</h2>
+
+
+<button onclick="openPage('home')">
+🏠 الرئيسية
+</button>
+
+
+<button onclick="openPage('about')">
+👥 من نحن
+</button>
+
+
+<button onclick="openPage('vision')">
+🚀 رؤيتنا
+</button>
+
+
+<button onclick="openPage('services')">
+💼 خدماتنا
+</button>
+
+
+<button onclick="openPage('works')">
+🖥️ أعمالنا
+</button>
+
+
+<button onclick="openPage('why')">
+⭐ لماذا Code Storm؟
+</button>
+
+
+<button onclick="openPage('process')">
+⚙️ كيف نعمل؟
+</button>
+
+
+<button onclick="openPage('offers')">
+🎁 العروض
+</button>
+
+
+<button onclick="openPage('contact')">
+💬 تواصل معنا
+</button>
+
+</div>
+
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<section
+id="home"
+class="page active home">
+
+<div class="home-content">
+
+
+<div class="home-text">
+
+<p>
+حلول رقمية متكاملة للشركات
+</p>
+
+
+<h1>
+Code <span>Storm</span>
+</h1>
+
+
+<h2>
+حلول رقمية متكاملة للسعودية والإمارات
+</h2>
+
+
+<p>
+نحول أفكارك إلى واقع رقمي ناجح
+من خلال مواقع الشركات والمتاجر الإلكترونية
+والتطبيقات وأنظمة إدارة الأعمال.
+</p>
+
+
+<button
+class="whatsapp-btn"
+onclick="openWhatsApp('استفسار عام')">
+
+💬 تواصل معنا عبر واتساب
+
+</button>
+
+</div>
+
+
+<div class="home-preview">
+
+<div class="preview-screen">
+
+<div class="preview-top"></div>
+
+<div class="preview-line blue"></div>
+
+<div class="preview-line"></div>
+
+<div class="preview-line"></div>
+
+<div class="preview-line blue"></div>
+
+<div class="preview-line"></div>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     ABOUT - من نحن فقط
+===================================================== -->
+
+<section
+id="about"
+class="page">
+
+<div class="container">
+
+<div class="title">
+
+<h1>من نحن؟</h1>
+
+<div class="line"></div>
+
+<p>
+تعرف على Code Storm
+</p>
+
+</div>
+
+
+<div class="about-grid">
+
+
+<div class="card">
+
+<div class="icon">
+👥
+</div>
+
+<h2>
+من نحن
+</h2>
+
+<p>
+
+نحن Code Storm شركة برمجة مصرية
+متخصصة في تقديم حلول رقمية مبتكرة
+للشركات والمؤسسات في الخليج.
+
+نقدم تطوير المتاجر الإلكترونية
+ومواقع الشركات والعيادات والتطبيقات
+وأنظمة إدارة الأعمال.
+
+نعمل على تحويل أفكار العملاء
+إلى مشاريع رقمية احترافية
+سهلة الاستخدام ومتوافقة مع جميع الأجهزة.
+
+</p>
+
+
+<div class="highlight">
+
+حلول رقمية تساعد مشروعك على النمو 🚀
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     VISION - صفحة مستقلة
+===================================================== -->
+
+<section
+id="vision"
+class="page">
+
+<div class="container">
+
+<div class="title">
+
+<h1>
+رؤيتنا
+</h1>
+
+<div class="line"></div>
+
+<p>
+طموحنا في عالم التقنية
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">
+🚀
+</div>
+
+<h2>
+الشريك الرقمي الأول
+</h2>
+
+<p>
+
+نطمح لأن نكون الشريك الرقمي الأول
+لكل شركة طموحة في السعودية والإمارات.
+
+هدفنا بناء مواقع وتطبيقات احترافية
+تساعد الشركات على تطوير حضورها الرقمي
+والوصول إلى عملائها بطريقة أفضل.
+
+نسعى إلى تقديم حلول تقنية حديثة
+تجمع بين التصميم الجميل،
+الأداء القوي وسهولة الاستخدام.
+
+</p>
+
+
+<div class="highlight">
+
+من الفكرة إلى مشروع رقمي متكامل 🚀
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     SERVICES
+===================================================== -->
+
+<section
+id="services"
+class="page">
+
+<div class="container">
+
+<div class="title">
+
+<h1>
+خدماتنا
+</h1>
+
+<div class="line"></div>
+
+<p>
+حلول رقمية متكاملة
+</p>
+
+</div>
+
+
+<div class="services-grid">
+
+
+<div class="service">
+
+<div class="icon">
+🛒
+</div>
+
+<h2>
+متاجر إلكترونية
+</h2>
+
+<p>
+متاجر احترافية لبيع المنتجات
+واستقبال الطلبات والدفع الإلكتروني.
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="icon">
+🏢
+</div>
+
+<h2>
+مواقع شركات
+</h2>
+
+<p>
+مواقع احترافية تعكس هوية شركتك
+وتعرض خدماتك ومشاريعك.
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="icon">
+🦷
+</div>
+
+<h2>
+مواقع عيادات
+</h2>
+
+<p>
+مواقع للعيادات مع الخدمات
+وحجز المواعيد وآراء العملاء.
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="icon">
+📱
+</div>
+
+<h2>
+تطبيقات الجوال
+</h2>
+
+<p>
+تطبيقات Android و iOS
+حسب فكرة مشروعك.
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="icon">
+⚙️
+</div>
+
+<h2>
+أنظمة ERP
+</h2>
+
+<p>
+إدارة المبيعات والمخزون
+والفواتير والموظفين والتقارير.
+</p>
+
+</div>
+
+
+<div class="service">
+
+<div class="icon">
+🍔
+</div>
+
+<h2>
+مواقع المطاعم
+</h2>
+
+<p>
+منيو إلكتروني وعروض
+وطلبات متوافقة مع الجوال.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     WORKS
+===================================================== -->
+
+<section
+id="works"
+class="page">
+
+<div class="container">
+
+<div class="title">
+
+<h1>
+أعمالنا
+</h1>
+
+<div class="line"></div>
+
+<p>
+نماذج من المشاريع التي يمكن تنفيذها
+</p>
+
+</div>
+
+
+<div class="works-grid">
+
+
+<!-- COMPANY -->
+
+<div class="work">
+
+<div class="work-image">
+
+<div class="website">
+
+<div class="web-head">
+
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+
+</div>
+
+<div class="web-content">
+
+<div class="web-title"></div>
+
+<div class="web-line"></div>
+<div class="web-line"></div>
+
+<div class="web-boxes">
+
+<div class="web-box"></div>
+<div class="web-box"></div>
+<div class="web-box"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="work-body">
+
+<div class="work-title">
+
+<div class="small-icon">
+🏢
+</div>
+
+<h2>
+موقع شركة
+</h2>
+
+</div>
+
+
+<p>
+موقع شركة احترافي يعكس هوية علامتك
+ويعرض خدماتك ومشاريعك باحترافية.
+</p>
+
+
+<div class="price">
+يبدأ من 1,799 ر.س
+</div>
+
+
+<button
+class="details"
+onclick="showDetails(
+'موقع شركة',
+'1,799 ر.س',
+'موقع شركة احترافي يعكس هوية علامتك التجارية.',
+[
+'تصميم عصري ومتجاوب',
+'معرض أعمال ومشاريع',
+'متوافق مع SEO',
+'صفحة تواصل مع العملاء'
+])">
+
+عرض التفاصيل
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- DENTAL -->
+
+<div class="work">
+
+<div class="work-image dental">
+
+<div class="website">
+
+<div class="web-head">
+
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+
+</div>
+
+<div class="web-content">
+
+<div class="web-title"></div>
+
+<div class="web-line"></div>
+<div class="web-line"></div>
+
+<div class="web-boxes">
+
+<div class="web-box"></div>
+<div class="web-box"></div>
+<div class="web-box"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="work-body">
+
+<div class="work-title">
+
+<div class="small-icon">
+🦷
+</div>
+
+<h2>
+موقع عيادة أسنان
+</h2>
+
+</div>
+
+
+<p>
+موقع عيادة احترافي مع حجز مواعيد
+وعرض الخدمات والأطباء.
+</p>
+
+
+<div class="price">
+يبدأ من 1,999 ر.س
+</div>
+
+
+<button
+class="details"
+onclick="showDetails(
+'موقع عيادة أسنان',
+'1,999 ر.س',
+'موقع احترافي للعيادات يساعد العملاء على معرفة الخدمات وحجز المواعيد.',
+[
+'نظام حجز مواعيد',
+'عرض الأطباء والخدمات',
+'آراء العملاء',
+'متوافق مع جميع الأجهزة'
+])">
+
+عرض التفاصيل
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- STORE -->
+
+<div class="work">
+
+<div class="work-image">
+
+<div class="website">
+
+<div class="web-head">
+
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+
+</div>
+
+<div class="web-content">
+
+<div class="web-title"></div>
+
+<div class="web-line"></div>
+<div class="web-line"></div>
+
+<div class="web-boxes">
+
+<div class="web-box"></div>
+<div class="web-box"></div>
+<div class="web-box"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="work-body">
+
+<div class="work-title">
+
+<div class="small-icon">
+🛒
+</div>
+
+<h2>
+متجر إلكتروني
+</h2>
+
+</div>
+
+
+<p>
+متجر احترافي للمنتجات والطلبات
+والدفع الإلكتروني وإدارة المنتجات.
+</p>
+
+
+<div class="price">
+يبدأ من 2,999 ر.س
+</div>
+
+
+<button
+class="details"
+onclick="showDetails(
+'متجر إلكتروني',
+'2,999 ر.س',
+'متجر إلكتروني احترافي لبيع المنتجات واستقبال الطلبات.',
+[
+'الدفع بالريال السعودي',
+'مدى و Apple Pay',
+'لوحة تحكم للمنتجات والطلبات',
+'متوافق مع الجوال 100%'
+])">
+
+عرض التفاصيل
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- RESTAURANT -->
+
+<div class="work">
+
+<div class="work-image restaurant">
+
+<div class="website">
+
+<div class="web-head">
+
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+
+</div>
+
+<div class="web-content">
+
+<div class="web-title"></div>
+
+<div class="web-line"></div>
+<div class="web-line"></div>
+
+<div class="web-boxes">
+
+<div class="web-box"></div>
+<div class="web-box"></div>
+<div class="web-box"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="work-body">
+
+<div class="work-title">
+
+<div class="small-icon">
+🍔
+</div>
+
+<h2>
+موقع مطعم
+</h2>
+
+</div>
+
+
+<p>
+موقع مطعم مع منيو إلكتروني
+وعرض الأطباق والأسعار والطلبات.
+</p>
+
+
+<div class="price">
+يبدأ من 1,899 ر.س
+</div>
+
+
+<button
+class="details"
+onclick="showDetails(
+'موقع مطعم',
+'1,899 ر.س',
+'موقع مطعم احترافي لعرض المنيو والأطباق والعروض.',
+[
+'منيو إلكتروني',
+'صور وأسعار الأطباق',
+'نظام طلبات',
+'متوافق مع الجوال'
+])">
+
+عرض التفاصيل
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- DIGITAL CARDS -->
+
+<div class="work">
+
+<div class="work-image cards-bg">
+
+<div class="business-card">
+
+<strong>
+CODE STORM
+</strong>
+
+<br><br>
+
+بطاقة أعمال رقمية
+
+</div>
+
+</div>
+
+
+<div class="work-body">
+
+<div class="work-title">
+
+<div class="small-icon">
+🪪
+</div>
+
+<h2>
+موقع كروت
+</h2>
+
+</div>
+
+
+<p>
+بطاقة أعمال رقمية لعرض بيانات الشركة
+والخدمات وطرق التواصل.
+</p>
+
+
+<div class="price">
+حسب المشروع
+</div>
+
+
+<button
+class="details"
+onclick="showDetails(
+'موقع كروت',
+'حسب المشروع',
+'بطاقة أعمال رقمية احترافية لعرض بيانات الشركة والخدمات.',
+[
+'بطاقة رقمية احترافية',
+'زر واتساب مباشر',
+'روابط التواصل',
+'متوافق مع جميع الأجهزة'
+])">
+
+عرض التفاصيل
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- EDUCATION -->
+
+<div class="work">
+
+<div class="work-image education">
+
+<div class="website">
+
+<div class="web-head">
+
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+
+</div>
+
+<div class="web-content">
+
+<div class="web-title"></div>
+
+<div class="web-line"></div>
+<div class="web-line"></div>
+
+<div class="web-boxes">
+
+<div class="web-box"></div>
+<div class="web-box"></div>
+<div class="web-box"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="work-body">
+
+<div class="work-title">
+
+<div class="small-icon">
+🎓
+</div>
+
+<h2>
+موقع تعليمي
+</h2>
+
+</div>
+
+
+<p>
+منصة تعليمية لعرض الدورات والدروس
+مع تسجيل الطلاب والدفع الإلكتروني.
+</p>
+
+
+<div class="price">
+يبدأ من 2,499 ر.س
+</div>
+
+
+<button
+class="details"
+onclick="showDetails(
+'موقع تعليمي',
+'2,499 ر.س',
+'منصة تعليمية لعرض الدورات والدروس وإدارة الطلاب.',
+[
+'عرض الدورات والدروس',
+'تسجيل الطلاب',
+'الدفع الإلكتروني',
+'لوحة تحكم',
+'متجاوب مع جميع الأجهزة'
+])">
+
+عرض التفاصيل
+
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     WHY
+===================================================== -->
+
+<section
+id="why"
+class="page">
+
+<div class="container">
+
+<div class="title">
+
+<h1>
+لماذا Code Storm؟
+</h1>
+
+<div class="line"></div>
+
+<p>
+أسباب تجعلنا اختيارًا مناسبًا لمشروعك
+</p>
+
+</div>
+
+
+<div class="why-grid">
+
+
+<div class="why">
+
+<div class="why-icon">
+🎧
+</div>
+
+<h2>
+دعم فني مستمر
+</h2>
+
+</div>
+
+
+<div class="why">
+
+<div class="why-icon">
+⏱️
+</div>
+
+<h2>
+تسليم في الموعد
+</h2>
+
+</div>
+
+
+<div class="why">
+
+<div class="why-icon">
+🏷️
+</div>
+
+<h2>
+أسعار تنافسية
+</h2>
+
+</div>
+
+
+<div class="why">
+
+<div class="why-icon">
+🛡️
+</div>
+
+<h2>
+ضمان سنة كاملة
+</h2>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PROCESS
+===================================================== -->
+
+<section
+id="process"
+class="page">
+
+<div class="container">
+
+<div class="title">
+
+<h1>
+كيف نعمل؟
+</h1>
+
+<div class="line"></div>
+
+<p>
+خطوات تنفيذ مشروعك
+</p>
+
+</div>
+
+
+<div class="process">
+
+
+<div class="step">
+
+<div class="step-number">
+1
+</div>
+
+<h2>
+اجتماع
+</h2>
+
+<small>
+نفهم فكرتك
+</small>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+2
+</div>
+
+<h2>
+عرض سعر
+</h2>
+
+<small>
+نحدد التفاصيل
+</small>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+3
+</div>
+
+<h2>
+تصميم
+</h2>
+
+<small>
+نجهز الواجهة
+</small>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+4
+</div>
+
+<h2>
+تطوير
+</h2>
+
+<small>
+نبني المشروع
+</small>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+5
+</div>
+
+<h2>
+تسليم + دعم
+</h2>
+
+<small>
+نطلق المشروع
+</small>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     OFFERS
+===================================================== -->
+
+<section
+id="offers"
+class="page">
+
+<div class="container">
+
+<div class="title">
+
+<h1>
+العروض
+</h1>
+
+<div class="line"></div>
+
+<p>
+عروض Code Storm
+</p>
+
+</div>
+
+
+<div class="offer-grid">
+
+
+<div class="offer featured">
+
+<p>
+عرض شهر سبتمبر
+</p>
+
+<h2>
+خصم خاص
+</h2>
+
+<div class="discount">
+20%
+</div>
+
+<p>
+خصم + استضافة ودومين مجاني
+لمدة سنة.
+</p>
+
+<ul>
+
+<li>
+لأول 3 شركات فقط
+</li>
+
+<li>
+دعم فني مستمر
+</li>
+
+<li>
+تسليم سريع
+</li>
+
+</ul>
+
+</div>
+
+
+<div class="offer">
+
+<p>
+عرض شهر أكتوبر
+</p>
+
+<h2>
+باقة الانطلاقة
+</h2>
+
+<div class="discount">
+15%
+</div>
+
+<p>
+مناسبة للشركات التي تريد
+إطلاق حضورها الرقمي.
+</p>
+
+<ul>
+
+<li>
+تصميم احترافي
+</li>
+
+<li>
+متوافق مع الجوال
+</li>
+
+<li>
+دعم بعد التسليم
+</li>
+
+</ul>
+
+</div>
+
+
+<div class="offer">
+
+<p>
+عرض شهر نوفمبر
+</p>
+
+<h2>
+عرض خاص
+</h2>
+
+<div class="discount">
+10%
+</div>
+
+<p>
+خصم على المشاريع الجديدة
+لفترة محدودة.
+</p>
+
+<ul>
+
+<li>
+تقييم مجاني للفكرة
+</li>
+
+<li>
+خطة للمشروع
+</li>
+
+<li>
+عرض سعر واضح
+</li>
+
+</ul>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section
+id="contact"
+class="page">
+
+<div class="container">
+
+<div class="title">
+
+<h1>
+تواصل معنا
+</h1>
+
+<div class="line"></div>
+
+<p>
+نحن جاهزون لسماع فكرتك
+</p>
+
+</div>
+
+
+<div class="contact-box">
+
+<h2>
+جاهز تبدأ مشروعك؟ 🚀
+</h2>
+
+<p>
+أرسل لنا فكرتك وسنتواصل معك
+لمعرفة التفاصيل.
+</p>
+
+
+<a
+href="#"
+class="contact-whatsapp"
+onclick="openWhatsApp('استفسار عام');return false;">
+
+💬 تواصل معنا عبر واتساب
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+<strong>
+Code Storm
+</strong>
+
+<br><br>
+
+حلول رقمية متكاملة للشركات
+
+<br><br>
+
+© 2026 Code Storm
+
+</footer>
+
+
+<!-- =====================================================
+     FLOAT WHATSAPP
+===================================================== -->
+
+<button
+class="float-whatsapp"
+onclick="openWhatsApp('استفسار عام')">
+
+💬
+
+</button>
+
+
+<!-- =====================================================
+     MODAL
+===================================================== -->
+
+<div
+class="modal"
+id="modal">
+
+<div class="modal-box">
+
+
+<div class="modal-head">
+
+<h2 id="modalTitle">
+تفاصيل الخدمة
+</h2>
+
+
+<button
+class="close"
+onclick="closeModal()">
+
+×
+
+</button>
+
+</div>
+
+
+<div class="modal-content">
+
+<p id="modalDescription"></p>
+
+
+<ul id="modalList"></ul>
+
+
+<div
+class="modal-price"
+id="modalPrice">
+</div>
+
+
+<button
+class="modal-whatsapp"
+onclick="openWhatsApp(currentService)">
+
+💬 اطلب هذه الخدمة عبر واتساب
+
+</button>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* =====================================================
+   بيانات Code Storm
+===================================================== */
+
+const WHATSAPP_NUMBER = "201044503407";
+
+const EMAIL = "info@codestorm.com";
+
+
+/* =====================================================
+   فتح القائمة
+===================================================== */
+
+function openMenu(){
+
+    document
+    .getElementById("sideMenu")
+    .classList.add("active");
+
+    document
+    .getElementById("overlay")
+    .classList.add("active");
+
+}
+
+
+/* =====================================================
+   إغلاق القائمة
+===================================================== */
+
+function closeMenu(){
+
+    document
+    .getElementById("sideMenu")
+    .classList.remove("active");
+
+    document
+    .getElementById("overlay")
+    .classList.remove("active");
+
+}
+
+
+/* =====================================================
+   فتح الصفحة
+===================================================== */
+
+function openPage(page){
+
+    closeMenu();
+
+
+    document
+    .querySelectorAll(".page")
+    .forEach(function(p){
+
+        p.classList.remove("active");
+
+    });
+
+
+    const selectedPage =
+    document.getElementById(page);
+
+
+    if(selectedPage){
+
+        selectedPage.classList.add("active");
+
+    }
+
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+}
+
+
+/* =====================================================
+   واتساب
+===================================================== */
+
+function openWhatsApp(service){
+
+    const message =
+`السلام عليكم ورحمة الله وبركاته 👋
+
+أريد الاستفسار عن:
+${service}
+
+من Code Storm.
+
+أرجو إرسال التفاصيل والسعر.`;
+
+
+    const url =
+    "https://wa.me/"
+    +
+    WHATSAPP_NUMBER
+    +
+    "?text="
+    +
+    encodeURIComponent(message);
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+
+/* =====================================================
+   الخدمة الحالية
+===================================================== */
+
+let currentService =
+"استفسار عام";
+
+
+/* =====================================================
+   عرض التفاصيل
+===================================================== */
+
+function showDetails(
+    title,
+    price,
+    description,
+    items
+){
+
+    currentService = title;
+
+
+    document
+    .getElementById("modalTitle")
+    .textContent = title;
+
+
+    document
+    .getElementById("modalDescription")
+    .textContent = description;
+
+
+    document
+    .getElementById("modalPrice")
+    .textContent =
+    "السعر: " + price;
+
+
+    const list =
+    document.getElementById("modalList");
+
+
+    list.innerHTML = "";
+
+
+    items.forEach(function(item){
+
+        const li =
+        document.createElement("li");
+
+        li.textContent = item;
+
+        list.appendChild(li);
+
+    });
+
+
+    document
+    .getElementById("modal")
+    .classList.add("active");
+
+}
+
+
+/* =====================================================
+   إغلاق التفاصيل
+===================================================== */
+
+function closeModal(){
+
+    document
+    .getElementById("modal")
+    .classList.remove("active");
+
+}
+
+
+/* =====================================================
+   زر ESC
+===================================================== */
+
+document.addEventListener(
+"keydown",
+function(e){
+
+    if(e.key === "Escape"){
+
+        closeModal();
+
+        closeMenu();
+
+    }
+
+});
+
+
+/* =====================================================
+   الضغط خارج المودال
+===================================================== */
+
+document
+.getElementById("modal")
+.addEventListener(
+"click",
+function(e){
+
+    if(e.target === this){
+
+        closeModal();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
